@@ -1,13 +1,14 @@
 # Database Configuration and Session Management
 
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import NullPool
 from contextlib import asynccontextmanager
 import logging
-from typing import AsyncGenerator
+from typing import AsyncGenerator, List, Optional
 from .config import settings
-from .models import Base
+from .models import Alert, Base, HealthRecord, Reminder, SafetyRecord, User
 
 logger = logging.getLogger(__name__)
 

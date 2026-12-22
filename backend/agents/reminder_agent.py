@@ -258,7 +258,7 @@ class ReminderAgent:
             # Send voice call if enabled and configured
             if (message_data.get("voice_enabled") and
                 settings.twilio_phone_number and
-                reminder.escalation_attempts >= 1):  # Only for escalations
+                message_data.get("escalation_attempt", 1) > 1):
                 voice_success = await self._send_voice_notification(user_id, message_data)
                 if voice_success:
                     success = True
