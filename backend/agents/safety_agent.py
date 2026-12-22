@@ -8,7 +8,7 @@ import math
 
 from ..config import settings
 from ..database import get_db, create_safety_record, get_user_by_id, get_recent_safety_records
-from ..models import Alert, AlertPriority, AlertType, MovementActivity
+from ..models import Alert, AlertPriority, AlertType, MovementActivity, User
 from ..websocket_manager import websocket_manager
 
 logger = logging.getLogger(__name__)
